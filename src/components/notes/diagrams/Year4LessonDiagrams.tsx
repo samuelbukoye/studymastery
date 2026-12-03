@@ -402,6 +402,28 @@ const Y4_W1_CONCEPTS: Y4ConceptItem[] = [
   },
 ];
 
+const Y4_W1_PHOTOS: Y4PhotoItem[] = [
+  {
+    id: 'y4w1-desktop',
+    name: 'Desktop Computer System',
+    group: 'Complete Computer',
+    targets: ['overview', 'speed', 'accuracy', 'diligence', 'versatility', 'storage'],
+    accent: '#38bdf8',
+    imageLocal: DIAGRAM_IMAGES.desktopComputer.local,
+    imageFallback: DIAGRAM_IMAGES.desktopComputer.fallback,
+    caption: 'A complete computer system made up of the monitor, system unit, keyboard, and mouse working together.',
+  },
+  {
+    id: 'y4w1-diagram',
+    name: 'Parts of a Computer System',
+    group: 'Labeled Diagram',
+    targets: ['overview', 'speed', 'accuracy', 'diligence', 'versatility', 'storage'],
+    accent: '#34d399',
+    imageLocal: DIAGRAM_IMAGES.computerSystemDiagram.local,
+    imageFallback: DIAGRAM_IMAGES.computerSystemDiagram.fallback,
+    caption: 'Labeled diagram showing how input, processing, storage, and output parts connect in a computer.',
+  },
+];
 function Y4W1Diagram({ note }: { note: WeeklyLessonNote }) {
   const [selected, setSelected] = useState('overview');
   useEffect(() => { setSelected('overview'); }, [note.id]);
@@ -483,6 +505,7 @@ function Y4W1Diagram({ note }: { note: WeeklyLessonNote }) {
           })}
         </svg>
       </div>
+      <RealPhotoGallery title="The Computer System (Real Setup & Labeled Parts)" items={Y4_W1_PHOTOS} activeTarget={active.id} />
       <ConceptCard item={active} />
     </div>
   );
