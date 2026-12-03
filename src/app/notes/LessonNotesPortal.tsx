@@ -16,20 +16,7 @@ const ALL_QUIZZES_BY_NOTE: Record<string, QuizSection[]> = {
   ...YEAR5_QUIZZES_BY_NOTE,
   ...YEAR6_QUIZZES_BY_NOTE,
 };
-import {
-  authenticatePasscode,
-  LoggedInSession,
-  STUDENTS_ROSTER,
-} from '@/data/studentsRoster';
-import { AdminPerformancePanel } from '@/components/notes/AdminPerformancePanel';
-import {
-  deleteNoteOverrideFromCloud,
-  fetchAllNoteOverridesFromCloud,
-  fetchStudentQuizAttempts,
-  isFirebaseConfigured,
-  saveNoteOverrideToCloud,
-  saveQuizAttemptToCloud,
-} from '@/lib/performanceStore';
+import { authenticatePasscode, LoggedInSession } from '@/data/studentsRoster';
 import { WeeklyLessonNote, YearGroup } from '@/types/tia';
 
 const SESSION_STORAGE_KEY = 'studymastery_active_session_v3';
@@ -332,7 +319,6 @@ export function LessonNotesPortal({
   const [draftTopic, setDraftTopic] = useState<string>('');
   const [draftContent, setDraftContent] = useState<string>('');
   const [saveNotice, setSaveNotice] = useState<string>('');
-  const [adminTab, setAdminTab] = useState<'performance' | 'notes'>('performance');
 
   useEffect(() => {
     try {
@@ -502,13 +488,12 @@ export function LessonNotesPortal({
   };
 
   const saveEditNote = (noteId: string) => {
-    const overridePayload: NoteOverride = {
-      topic: draftTopic.trim() || 'Untitled Lesson Note',
-      takeawayContent: draftContent,
-    };
     const nextOverrides: Record<string, NoteOverride> = {
       ...noteOverrides,
-      [noteId]: overridePayload,
+      [noteId]: {
+        topic: draftTopic.trim() || 'Untitled Lesson Note',
+        takeawayContent: draftContent,
+      },
     };
     setNoteOverrides(nextOverrides);
     try {
@@ -516,9 +501,8 @@ export function LessonNotesPortal({
     } catch {
       // ignore
     }
-    saveNoteOverrideToCloud(noteId, overridePayload);
     setEditingNoteId(null);
-    setSaveNotice(isFirebaseConfigured() ? 'Saved note updates to cloud.' : 'Saved note updates locally.');
+    setSaveNotice('Saved note updates.');
     setTimeout(() => setSaveNotice(''), 3000);
   };
 
@@ -531,7 +515,6 @@ export function LessonNotesPortal({
     } catch {
       // ignore
     }
-    deleteNoteOverrideFromCloud(noteId);
     setEditingNoteId(null);
     setSaveNotice('Restored original lesson note.');
     setTimeout(() => setSaveNotice(''), 3000);
@@ -556,20 +539,6 @@ export function LessonNotesPortal({
       }
       return nextMap;
     });
-    if (session) {
-      const matchedNote = ALL_WEEKLY_NOTES.find((n) => n.id === noteId);
-      const matchedSec = (ALL_QUIZZES_BY_NOTE[noteId] ?? []).find((s) => s.key === sectionKey);
-      const studentRecord = STUDENTS_ROSTER.find((s) => s.id === session.id);
-      saveQuizAttemptToCloud(session, {
-        admissionNo: studentRecord?.admissionNo,
-        noteId,
-        noteTopic: matchedNote?.topic ?? noteId,
-        sectionKey,
-        sectionLabel: matchedSec?.label ?? 'Topic Quiz',
-        score,
-        total,
-      });
-    }
   };
 
   if (!authLoaded) {
@@ -686,29 +655,6 @@ export function LessonNotesPortal({
             </div>
           </section>
 
-          {isAdmin && (
-            <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', marginTop: '0.85rem' }}>
-              <button
-                type="button"
-                className={adminTab === 'performance' ? styles.btnPrimary : styles.btnSecondary}
-                onClick={() => setAdminTab('performance')}
-              >
-                Student Performance Dashboard
-              </button>
-              <button
-                type="button"
-                className={adminTab === 'notes' ? styles.btnPrimary : styles.btnSecondary}
-                onClick={() => setAdminTab('notes')}
-              >
-                Lesson Notes (View &amp; Edit)
-              </button>
-            </div>
-          )}
-
-          {isAdmin && adminTab === 'performance' ? (
-            <AdminPerformancePanel />
-          ) : (
-            <>
           <div className={styles.toolbar}>
             <input
               type="search"
@@ -937,8 +883,6 @@ export function LessonNotesPortal({
               </div>
             )}
           </div>
-            </>
-          )}
         </>
       )}
 
