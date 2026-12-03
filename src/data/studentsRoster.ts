@@ -50,7 +50,7 @@ export const STUDENTS_ROSTER: StudentAccount[] = [
   { id: "LRN-082", admissionNo: "LBIS/23/082", fullName: "Ibrahim Muhammad", gender: "M", yearGroup: 4, arm: "Trailblazers", passcode: "IM497" },
   { id: "LRN-083", admissionNo: "LBIS/22/083", fullName: "Ogundipe Abdulsubur", gender: "M", yearGroup: 5, arm: "Achievers", passcode: "OA534" },
   { id: "LRN-084", admissionNo: "LBIS/22/084", fullName: "Thamin Kolapo Oladoye", gender: "M", yearGroup: 5, arm: "Achievers", passcode: "TK571" },
-  { id: "LRN-085", admissionNo: "LBIS/22/085", fullName: "Fagbemi Israel", gender: "M", yearGroup: 5, arm: "Achievers", passcode: "FI608" },
+  { id: "LRN-085", admissionNo: "LBIS/22/085", fullName: "Fajinmi Israel", gender: "M", yearGroup: 5, arm: "Achievers", passcode: "FI608" },
   { id: "LRN-086", admissionNo: "LBIS/22/086", fullName: "Lawal Olabode Yusuf", gender: "M", yearGroup: 5, arm: "Achievers", passcode: "LO645" },
   { id: "LRN-087", admissionNo: "LBIS/22/087", fullName: "Akinwale Christianah", gender: "F", yearGroup: 5, arm: "Achievers", passcode: "AC682" },
   { id: "LRN-088", admissionNo: "LBIS/22/088", fullName: "Ogundele Ewaoluwa", gender: "F", yearGroup: 5, arm: "Achievers", passcode: "OE719" },
