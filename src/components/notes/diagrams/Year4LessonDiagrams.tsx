@@ -335,20 +335,53 @@ function PillSelector({
 }
 
 // ============================================================================
-// NOTE-Y4-W1: THE COMPUTER & ITS 5 CHARACTERISTICS
+// NOTE-Y4-W1: THE COMPUTER & ITS 5 CHARACTERISTICS (INPUT -> PROCESSING -> OUTPUT)
 // ============================================================================
 const Y4_W1_CONCEPTS: Y4ConceptItem[] = [
   {
     id: 'overview',
-    label: 'What is a Computer?',
-    role: 'Main Definition',
+    label: 'Input → Process → Output',
+    role: 'How a Computer Works',
     definition:
       'A computer is an electronic device which accepts data as input, processes it under a set of instructions called programs, and gives out result called information.',
     explanation: [
-      'Every computer follows three simple steps: first it takes in raw data (Input), then it works on that data following stored programs (Process), and finally it shows you the useful answer (Output / Information).',
+      'Every computer works in three connected stages: Input devices send raw data in, the System Unit (CPU) processes that data using stored programs, and Output devices show the finished information.',
     ],
-    examples: 'Typing numbers (Data) -> Calculator program adds them (Process) -> Answer shown on screen (Information).',
+    examples: 'Typing 12 + 8 (Input Data) -> Calculator program adds them (Processing) -> Answer 20 shown on monitor (Output Information).',
     accent: '#38bdf8',
+  },
+  {
+    id: 'input',
+    label: 'Stage 1: Input (Data)',
+    role: 'IPO Stage 1',
+    definition: 'Accepts raw facts, numbers, letters, clicks, or sounds entered into the computer using input devices.',
+    explanation: [
+      'Before a computer can solve a problem, you must feed raw data into it using devices like a keyboard, mouse, microphone, or scanner.',
+    ],
+    examples: 'Keyboard, Mouse, Microphone, Scanner, Webcam.',
+    accent: '#38bdf8',
+  },
+  {
+    id: 'process',
+    label: 'Stage 2: Processing (Programs)',
+    role: 'IPO Stage 2',
+    definition: 'Works on the input data inside the System Unit (CPU) following step-by-step instructions called programs.',
+    explanation: [
+      'Inside the System Unit, the Central Processing Unit (CPU) follows software programs to calculate, sort, and transform raw data into meaningful results.',
+    ],
+    examples: 'CPU (Processor) running Calculator, Microsoft Word, or Microsoft Paint.',
+    accent: '#a78bfa',
+  },
+  {
+    id: 'output',
+    label: 'Stage 3: Output (Information)',
+    role: 'IPO Stage 3',
+    definition: 'Gives out the finished, processed result called information so people can read, hear, or print it.',
+    explanation: [
+      'Once processing is complete, output devices display the answer on a monitor screen, play sound through speakers, or print it on paper.',
+    ],
+    examples: 'Monitor, Printer, Speakers, Projector.',
+    accent: '#34d399',
   },
   {
     id: 'speed',
@@ -402,39 +435,22 @@ const Y4_W1_CONCEPTS: Y4ConceptItem[] = [
   },
 ];
 
-const Y4_W1_PHOTOS: Y4PhotoItem[] = [
-  {
-    id: 'y4w1-desktop',
-    name: 'Desktop Computer System',
-    group: 'Complete Computer',
-    targets: ['overview', 'speed', 'accuracy', 'diligence', 'versatility', 'storage'],
-    accent: '#38bdf8',
-    imageLocal: DIAGRAM_IMAGES.desktopComputer.local,
-    imageFallback: DIAGRAM_IMAGES.desktopComputer.fallback,
-    caption: 'A complete computer system made up of the monitor, system unit, keyboard, and mouse working together.',
-  },
-  {
-    id: 'y4w1-diagram',
-    name: 'Parts of a Computer System',
-    group: 'Labeled Diagram',
-    targets: ['overview', 'speed', 'accuracy', 'diligence', 'versatility', 'storage'],
-    accent: '#34d399',
-    imageLocal: DIAGRAM_IMAGES.computerSystemDiagram.local,
-    imageFallback: DIAGRAM_IMAGES.computerSystemDiagram.fallback,
-    caption: 'Labeled diagram showing how input, processing, storage, and output parts connect in a computer.',
-  },
-];
 function Y4W1Diagram({ note }: { note: WeeklyLessonNote }) {
   const [selected, setSelected] = useState('overview');
   useEffect(() => { setSelected('overview'); }, [note.id]);
   const active = Y4_W1_CONCEPTS.find((c) => c.id === selected) ?? Y4_W1_CONCEPTS[0];
 
+  const isStageLit = (stage: 'input' | 'process' | 'output') =>
+    selected === 'overview' ||
+    selected === stage ||
+    ['speed', 'accuracy', 'diligence', 'versatility', 'storage'].includes(selected);
+
   const chars = [
     { id: 'speed', title: '1. Speed', sub: 'Faster than humans', color: '#34d399', x: 24 },
-    { id: 'accuracy', title: '2. Accuracy', sub: 'Exact results', color: '#38bdf8', x: 180 },
-    { id: 'diligence', title: '3. Diligence', sub: 'Never gets tired', color: '#fbbf24', x: 336 },
-    { id: 'versatility', title: '4. Versatility', sub: 'Many tasks at once', color: '#a78bfa', x: 492 },
-    { id: 'storage', title: '5. Storage', sub: 'Holds huge files', color: '#f472b6', x: 648 },
+    { id: 'accuracy', title: '2. Accuracy', sub: 'Exact results', color: '#38bdf8', x: 186 },
+    { id: 'diligence', title: '3. Diligence', sub: 'Never gets tired', color: '#fbbf24', x: 348 },
+    { id: 'versatility', title: '4. Versatility', sub: 'Many tasks at once', color: '#a78bfa', x: 510 },
+    { id: 'storage', title: '5. Storage', sub: 'Holds huge files', color: '#f472b6', x: 672 },
   ];
 
   return (
@@ -442,62 +458,265 @@ function Y4W1Diagram({ note }: { note: WeeklyLessonNote }) {
       <PillSelector items={Y4_W1_CONCEPTS} selectedId={active.id} onSelect={setSelected} />
       <div style={{ marginBottom: '0.85rem' }}>
         <svg
-          viewBox="0 0 820 232"
+          viewBox="0 0 860 405"
           role="img"
-          aria-label="How a computer works and its five characteristics"
+          aria-label="Illustrated Input, Processing, and Output cycle of a computer and its five characteristics"
           style={{
             width: '100%',
             height: 'auto',
             display: 'block',
             borderRadius: '12px',
-            background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(11, 19, 36, 0.98) 100%)',
-            border: '1px solid rgba(148, 163, 184, 0.2)',
+            background: 'linear-gradient(180deg, #0b1326 0%, #070d1b 100%)',
+            border: '1px solid rgba(148, 163, 184, 0.25)',
           }}
         >
-          {/* IPO Flow Row */}
-          <rect x="24" y="16" width="210" height="86" rx="12" fill="rgba(56, 189, 248, 0.14)" stroke={active.id === 'overview' ? '#38bdf8' : 'rgba(148,163,184,0.35)'} strokeWidth={active.id === 'overview' ? 2.4 : 1.2} />
-          <text x="129" y="42" textAnchor="middle" fill="#7dd3fc" fontSize="11" fontWeight="800">1. INPUT (DATA)</text>
-          <text x="129" y="62" textAnchor="middle" fill="#f8fafc" fontSize="10.5" fontWeight="700">Accepts raw data</text>
-          <text x="129" y="80" textAnchor="middle" fill="#cbd5e1" fontSize="9.2">Numbers, words, clicks</text>
+          <defs>
+            <linearGradient id="y4w1InputGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgba(56, 189, 248, 0.20)" />
+              <stop offset="100%" stopColor="rgba(14, 165, 233, 0.07)" />
+            </linearGradient>
+            <linearGradient id="y4w1ProcGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgba(167, 139, 250, 0.22)" />
+              <stop offset="100%" stopColor="rgba(124, 58, 237, 0.08)" />
+            </linearGradient>
+            <linearGradient id="y4w1OutGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="rgba(52, 211, 153, 0.20)" />
+              <stop offset="100%" stopColor="rgba(16, 185, 129, 0.07)" />
+            </linearGradient>
+            <linearGradient id="y4w1Screen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#0284c7" />
+              <stop offset="100%" stopColor="#1e3a8a" />
+            </linearGradient>
+          </defs>
 
-          <path d="M 240 59 L 296 59" stroke="#38bdf8" strokeWidth="3" />
-          <polygon points="296,53 308,59 296,65" fill="#38bdf8" />
+          {/* Top Title Banner */}
+          <text x="430" y="24" textAnchor="middle" fill="#bae6fd" fontSize="11" fontWeight="800" letterSpacing="0.06em">
+            HOW A COMPUTER WORKS: INPUT &rarr; PROCESSING &rarr; OUTPUT (CLICK ANY STAGE)
+          </text>
 
-          <rect x="312" y="16" width="210" height="86" rx="12" fill="rgba(167, 139, 250, 0.16)" stroke={active.id === 'overview' ? '#a78bfa' : 'rgba(148,163,184,0.35)'} strokeWidth={active.id === 'overview' ? 2.4 : 1.2} />
-          <text x="417" y="42" textAnchor="middle" fill="#c4b5fd" fontSize="11" fontWeight="800">2. PROCESS (PROGRAMS)</text>
-          <text x="417" y="62" textAnchor="middle" fill="#f8fafc" fontSize="10.5" fontWeight="700">Follows instructions</text>
-          <text x="417" y="80" textAnchor="middle" fill="#cbd5e1" fontSize="9.2">Electronic processing</text>
+          {/* STAGE 1: INPUT (RAW DATA) */}
+          <g onClick={() => setSelected('input')} style={{ cursor: 'pointer' }} opacity={isStageLit('input') ? 1 : 0.35}>
+            <rect
+              x="20"
+              y="36"
+              width="238"
+              height="242"
+              rx="14"
+              fill="url(#y4w1InputGrad)"
+              stroke="#38bdf8"
+              strokeWidth={selected === 'input' ? 2.8 : 1.4}
+            />
+            <rect x="44" y="46" width="190" height="24" rx="12" fill="#0284c7" />
+            <text x="139" y="62" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800">
+              1. INPUT (RAW DATA)
+            </text>
 
-          <path d="M 528 59 L 584 59" stroke="#34d399" strokeWidth="3" />
-          <polygon points="584,53 596,59 584,65" fill="#34d399" />
+            {/* Raw Data Pills Entering Devices */}
+            <rect x="34" y="79" width="64" height="21" rx="10.5" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
+            <text x="66" y="93" textAnchor="middle" fill="#7dd3fc" fontSize="10" fontWeight="800">12 + 8</text>
 
-          <rect x="600" y="16" width="196" height="86" rx="12" fill="rgba(52, 211, 153, 0.14)" stroke={active.id === 'overview' ? '#34d399' : 'rgba(148,163,184,0.35)'} strokeWidth={active.id === 'overview' ? 2.4 : 1.2} />
-          <text x="698" y="42" textAnchor="middle" fill="#6ee7b7" fontSize="11" fontWeight="800">3. OUTPUT (INFORMATION)</text>
-          <text x="698" y="62" textAnchor="middle" fill="#f8fafc" fontSize="10.5" fontWeight="700">Gives out results</text>
-          <text x="698" y="80" textAnchor="middle" fill="#cbd5e1" fontSize="9.2">Useful information</text>
+            <rect x="105" y="79" width="58" height="21" rx="10.5" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
+            <text x="134" y="93" textAnchor="middle" fill="#7dd3fc" fontSize="10" fontWeight="800">A, B, C</text>
 
-          {/* 5 Characteristics Row */}
-          <text x="410" y="128" textAnchor="middle" fill="#7dd3fc" fontSize="9.8" fontWeight="800" letterSpacing="0.06em">
+            <rect x="170" y="79" width="74" height="21" rx="10.5" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.2" />
+            <text x="207" y="93" textAnchor="middle" fill="#7dd3fc" fontSize="9.5" fontWeight="800">Clicks</text>
+
+            {/* Illustrated Keyboard */}
+            <polygon points="36,120 176,120 186,162 26,162" fill="#1e293b" stroke="#94a3b8" strokeWidth="1.5" />
+            <polygon points="42,125 170,125 178,156 34,156" fill="#0f172a" />
+            {[0, 1, 2].map((r) =>
+              Array.from({ length: 10 }).map((_, c) => (
+                <rect
+                  key={'kb-' + r + '-' + c}
+                  x={44 + c * 12.2 - r * 1.5}
+                  y={129 + r * 8}
+                  width="9.5"
+                  height="5.5"
+                  rx="1"
+                  fill="#64748b"
+                />
+              ))
+            )}
+            <rect x="74" y="152" width="64" height="4" rx="1" fill="#38bdf8" />
+            <text x="106" y="177" textAnchor="middle" fill="#e0f2fe" fontSize="9.5" fontWeight="800">Keyboard</text>
+
+            {/* Illustrated Mouse */}
+            <path d="M 218 118 C 218 106, 206 104, 206 98" fill="none" stroke="#38bdf8" strokeWidth="1.6" />
+            <rect x="202" y="118" width="32" height="46" rx="15" fill="#334155" stroke="#94a3b8" strokeWidth="1.5" />
+            <line x1="202" y1="135" x2="234" y2="135" stroke="#0f172a" strokeWidth="1.5" />
+            <line x1="218" y1="118" x2="218" y2="135" stroke="#0f172a" strokeWidth="1.5" />
+            <rect x="216" y="123" width="4" height="8" rx="2" fill="#38bdf8" />
+            <text x="218" y="177" textAnchor="middle" fill="#e0f2fe" fontSize="9.5" fontWeight="800">Mouse</text>
+
+            {/* Illustrated Microphone & Scanner Row */}
+            <rect x="38" y="188" width="94" height="32" rx="7" fill="#0f172a" stroke="#475569" strokeWidth="1.2" />
+            <rect x="50" y="194" width="10" height="14" rx="5" fill="#38bdf8" />
+            <path d="M 47 202 A 8 8 0 0 0 63 202" fill="none" stroke="#94a3b8" strokeWidth="1.4" />
+            <line x1="55" y1="210" x2="55" y2="215" stroke="#94a3b8" strokeWidth="1.4" />
+            <text x="96" y="208" textAnchor="middle" fill="#cbd5e1" fontSize="9.2" fontWeight="700">Microphone</text>
+
+            <rect x="142" y="188" width="102" height="32" rx="7" fill="#0f172a" stroke="#475569" strokeWidth="1.2" />
+            <rect x="152" y="203" width="22" height="8" rx="2" fill="#64748b" />
+            <line x1="152" y1="201" x2="171" y2="194" stroke="#38bdf8" strokeWidth="2" />
+            <text x="206" y="208" textAnchor="middle" fill="#cbd5e1" fontSize="9.2" fontWeight="700">Scanner</text>
+
+            <text x="139" y="246" textAnchor="middle" fill="#f8fafc" fontSize="10.2" fontWeight="800">
+              Enters raw data &amp; commands
+            </text>
+            <text x="139" y="262" textAnchor="middle" fill="#7dd3fc" fontSize="9.2" fontWeight="600">
+              Data flows into the System Unit &rarr;
+            </text>
+          </g>
+
+          {/* Flow Arrow 1: INPUT -> PROCESSING */}
+          <g opacity={isStageLit('input') || isStageLit('process') ? 1 : 0.35}>
+            <line x1="262" y1="146" x2="298" y2="146" stroke="#38bdf8" strokeWidth="4" />
+            <polygon points="296,137 310,146 296,155" fill="#38bdf8" />
+            <text x="284" y="129" textAnchor="middle" fill="#7dd3fc" fontSize="8.5" fontWeight="800">DATA</text>
+          </g>
+
+          {/* STAGE 2: PROCESSING (SYSTEM UNIT, CPU & PROGRAMS) */}
+          <g onClick={() => setSelected('process')} style={{ cursor: 'pointer' }} opacity={isStageLit('process') ? 1 : 0.35}>
+            <rect
+              x="312"
+              y="36"
+              width="236"
+              height="242"
+              rx="14"
+              fill="url(#y4w1ProcGrad)"
+              stroke="#a78bfa"
+              strokeWidth={selected === 'process' ? 2.8 : 1.4}
+            />
+            <rect x="330" y="46" width="200" height="24" rx="12" fill="#7c3aed" />
+            <text x="430" y="62" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800">
+              2. PROCESSING (CPU)
+            </text>
+
+            {/* System Unit Tower */}
+            <rect x="332" y="80" width="84" height="146" rx="8" fill="#1e293b" stroke="#94a3b8" strokeWidth="1.6" />
+            <rect x="342" y="90" width="64" height="12" rx="2" fill="#0f172a" stroke="#475569" strokeWidth="1" />
+            <line x1="350" y1="96" x2="398" y2="96" stroke="#64748b" strokeWidth="1.5" />
+            <circle cx="374" cy="126" r="11" fill="#0f172a" stroke="#38bdf8" strokeWidth="2" />
+            <line x1="374" y1="119" x2="374" y2="126" stroke="#38bdf8" strokeWidth="2" />
+            <rect x="354" y="148" width="16" height="6" rx="1" fill="#020617" stroke="#64748b" strokeWidth="1" />
+            <rect x="378" y="148" width="16" height="6" rx="1" fill="#020617" stroke="#64748b" strokeWidth="1" />
+            {[168, 177, 186, 195, 204].map((vy) => (
+              <line key={vy} x1="344" y1={vy} x2="404" y2={vy} stroke="#475569" strokeWidth="2" />
+            ))}
+            <text x="374" y="240" textAnchor="middle" fill="#ddd6fe" fontSize="9.2" fontWeight="800">System Unit</text>
+
+            {/* Cutaway CPU Processor Chip */}
+            <rect x="428" y="82" width="108" height="74" rx="9" fill="#0f172a" stroke="#a78bfa" strokeWidth="1.5" />
+            {[456, 466, 476, 486, 496].map((px) => (
+              <g key={px}>
+                <line x1={px} y1="90" x2={px} y2="96" stroke="#fbbf24" strokeWidth="2" />
+                <line x1={px} y1="132" x2={px} y2="138" stroke="#fbbf24" strokeWidth="2" />
+              </g>
+            ))}
+            <rect x="450" y="96" width="64" height="36" rx="5" fill="#4c1d95" stroke="#c4b5fd" strokeWidth="1.6" />
+            <text x="482" y="114" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="900">CPU</text>
+            <text x="482" y="126" textAnchor="middle" fill="#fde68a" fontSize="7.8" fontWeight="700">Brain of PC</text>
+            <text x="482" y="150" textAnchor="middle" fill="#c4b5fd" fontSize="8.2" fontWeight="700">Calculates 12 + 8</text>
+
+            {/* Programs Instruction Card */}
+            <rect x="428" y="164" width="108" height="62" rx="9" fill="#0f172a" stroke="#fbbf24" strokeWidth="1.4" />
+            <text x="482" y="182" textAnchor="middle" fill="#fde68a" fontSize="9.5" fontWeight="800">PROGRAMS</text>
+            <text x="482" y="197" textAnchor="middle" fill="#f8fafc" fontSize="8.8" fontWeight="600">Set of instructions</text>
+            <text x="482" y="211" textAnchor="middle" fill="#cbd5e1" fontSize="8.5" fontWeight="600">guiding the CPU</text>
+
+            <text x="430" y="262" textAnchor="middle" fill="#ddd6fe" fontSize="9.2" fontWeight="700">
+              Processes data into answers &rarr;
+            </text>
+          </g>
+
+          {/* Flow Arrow 2: PROCESSING -> OUTPUT */}
+          <g opacity={isStageLit('process') || isStageLit('output') ? 1 : 0.35}>
+            <line x1="552" y1="146" x2="588" y2="146" stroke="#34d399" strokeWidth="4" />
+            <polygon points="586,137 600,146 586,155" fill="#34d399" />
+            <text x="574" y="129" textAnchor="middle" fill="#6ee7b7" fontSize="8.5" fontWeight="800">INFO</text>
+          </g>
+
+          {/* STAGE 3: OUTPUT (PROCESSED INFORMATION) */}
+          <g onClick={() => setSelected('output')} style={{ cursor: 'pointer' }} opacity={isStageLit('output') ? 1 : 0.35}>
+            <rect
+              x="602"
+              y="36"
+              width="238"
+              height="242"
+              rx="14"
+              fill="url(#y4w1OutGrad)"
+              stroke="#34d399"
+              strokeWidth={selected === 'output' ? 2.8 : 1.4}
+            />
+            <rect x="620" y="46" width="202" height="24" rx="12" fill="#059669" />
+            <text x="721" y="62" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800">
+              3. OUTPUT (INFORMATION)
+            </text>
+
+            {/* Illustrated Widescreen Monitor Showing Result */}
+            <rect x="622" y="80" width="136" height="86" rx="7" fill="#1e293b" stroke="#94a3b8" strokeWidth="1.6" />
+            <rect x="629" y="87" width="122" height="70" rx="4" fill="url(#y4w1Screen)" />
+            <rect x="638" y="94" width="104" height="22" rx="4" fill="#0f172a" opacity="0.85" />
+            <text x="690" y="109" textAnchor="middle" fill="#34d399" fontSize="11.5" fontWeight="900">
+              Answer = 20
+            </text>
+            <rect x="638" y="122" width="104" height="28" rx="4" fill="#0f172a" opacity="0.7" />
+            <text x="690" y="135" textAnchor="middle" fill="#e0f2fe" fontSize="8.5" fontWeight="700">
+              Processed Result
+            </text>
+            <text x="690" y="146" textAnchor="middle" fill="#7dd3fc" fontSize="8" fontWeight="600">
+              (Information)
+            </text>
+            <rect x="681" y="166" width="18" height="14" fill="#475569" />
+            <ellipse cx="690" cy="182" rx="32" ry="5" fill="#64748b" />
+            <text x="690" y="198" textAnchor="middle" fill="#a7f3d0" fontSize="9.5" fontWeight="800">Monitor</text>
+
+            {/* Illustrated Printer */}
+            <rect x="774" y="96" width="38" height="16" rx="2" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.2" />
+            <rect x="766" y="110" width="54" height="36" rx="5" fill="#334155" stroke="#94a3b8" strokeWidth="1.4" />
+            <circle cx="811" cy="119" r="2.5" fill="#34d399" />
+            <polygon points="774,142 812,142 817,168 769,168" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.2" />
+            <line x1="778" y1="150" x2="808" y2="150" stroke="#059669" strokeWidth="2" />
+            <line x1="777" y1="157" x2="805" y2="157" stroke="#64748b" strokeWidth="1.6" />
+            <text x="793" y="184" textAnchor="middle" fill="#a7f3d0" fontSize="9.5" fontWeight="800">Printer</text>
+
+            {/* Speakers & Hardcopy Summary */}
+            <rect x="628" y="210" width="186" height="26" rx="7" fill="#0f172a" stroke="#34d399" strokeWidth="1.1" />
+            <text x="721" y="226.5" textAnchor="middle" fill="#a7f3d0" fontSize="9.2" fontWeight="700">
+              Screen &bull; Paper Printout &bull; Speakers
+            </text>
+
+            <text x="721" y="262" textAnchor="middle" fill="#6ee7b7" fontSize="9.2" fontWeight="700">
+              Useful information given out
+            </text>
+          </g>
+
+          {/* BOTTOM ROW: FIVE CHARACTERISTICS OF A COMPUTER */}
+          <line x1="20" y1="292" x2="840" y2="292" stroke="rgba(148, 163, 184, 0.22)" strokeWidth="1.2" />
+          <text x="430" y="311" textAnchor="middle" fill="#7dd3fc" fontSize="10" fontWeight="800" letterSpacing="0.06em">
             FIVE CHARACTERISTICS OF A COMPUTER (CLICK TO INSPECT)
           </text>
           {chars.map((ch) => {
-            const lit = active.id === 'overview' || active.id === ch.id;
+            const lit =
+              selected === 'overview' ||
+              selected === ch.id ||
+              ['input', 'process', 'output'].includes(selected);
             return (
-              <g key={ch.id} onClick={() => setSelected(ch.id)} style={{ cursor: 'pointer' }} opacity={lit ? 1 : 0.42}>
+              <g key={ch.id} onClick={() => setSelected(ch.id)} style={{ cursor: 'pointer' }} opacity={lit ? 1 : 0.38}>
                 <rect
                   x={ch.x}
-                  y="140"
-                  width="148"
-                  height="74"
+                  y="322"
+                  width="154"
+                  height="68"
                   rx="10"
-                  fill={active.id === ch.id ? 'rgba(30, 41, 59, 0.96)' : 'rgba(15, 23, 42, 0.88)'}
+                  fill={selected === ch.id ? 'rgba(30, 41, 59, 0.98)' : 'rgba(15, 23, 42, 0.88)'}
                   stroke={ch.color}
-                  strokeWidth={active.id === ch.id ? 2.4 : 1.2}
+                  strokeWidth={selected === ch.id ? 2.6 : 1.3}
                 />
-                <text x={ch.x + 74} y="170" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800">
+                <text x={ch.x + 77} y="350" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="800">
                   {ch.title}
                 </text>
-                <text x={ch.x + 74} y="190" textAnchor="middle" fill={ch.color} fontSize="9.2" fontWeight="700">
+                <text x={ch.x + 77} y="370" textAnchor="middle" fill={ch.color} fontSize="9.5" fontWeight="700">
                   {ch.sub}
                 </text>
               </g>
@@ -505,7 +724,6 @@ function Y4W1Diagram({ note }: { note: WeeklyLessonNote }) {
           })}
         </svg>
       </div>
-      <RealPhotoGallery title="The Computer System (Real Setup & Labeled Parts)" items={Y4_W1_PHOTOS} activeTarget={active.id} />
       <ConceptCard item={active} />
     </div>
   );
