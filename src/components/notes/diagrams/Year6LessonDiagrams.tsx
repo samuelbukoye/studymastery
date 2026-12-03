@@ -171,7 +171,7 @@ const W4_ITEMS: Y6ConceptItem[] = [
   { id: 'ring', label: '2. Ring Topology', role: 'Closed Loop', definition: 'Each computer is connected to exactly two other computers so messages travel in a loop (clockwise or counterclockwise).', explanation: ['Advantages: Connects over longer distances as each node regenerates signals; faster than bus networks.', 'Disadvantages: Failure in any cable or device breaks the loop and shuts down the entire network; difficult to troubleshoot.'], accent: '#fbbf24' },
   { id: 'star', label: '3. Star Topology', role: 'Central Hub / Switch', definition: 'All network devices connect to a central device (hub, switch, or router). It is the most preferred and popular topology in home networks.', explanation: ['Advantages: One malfunctioning node or cable does not affect the rest of the network; easy to set up and troubleshoot.', 'Disadvantages: If the central device fails, the entire network becomes unusable; requires more cable than bus topology.'], accent: '#34d399' },
   { id: 'tree', label: '4. Tree Topology', role: 'Star + Bus Hierarchy', definition: 'A combination of multiple star topologies joined together using a bus topology, arranged in hierarchical levels.', explanation: ['Advantages: Combines star and bus to improve future expansion; easier to maintain and trace faults.', 'Disadvantages: Requires a lot of cables; if the central hub fails, the network fails.'], accent: '#f472b6' },
-  { id: 'mesh', label: '5. Mesh Topology', role: 'Full & Partial Mesh', definition: 'A node is connected to one or more other nodes. In Full Mesh, every device connects to every other device; in Partial Mesh, some devices connect only to certain other devices.', explanation: ['Advantages: Very strong, each connection carries its own load, easy fault tracing, high security and privacy.', 'Disadvantages: Difficult installation/configuration, requires lots of wiring, high cabling cost.'], accent: '#a78bfa' },
+  { id: 'mesh', label: '5. Mesh Topology', role: 'Full & Partial Mesh', definition: 'In a Mesh topology, devices have multiple interconnected paths: a Full Mesh connects every device directly to every other device, while a Partial Mesh connects only selected devices directly to all others.', explanation: ['Advantages: Very strong, each connection carries its own load, easy fault tracing, high security and privacy.', 'Disadvantages: Difficult installation/configuration, requires lots of wiring, high cabling cost.'], accent: '#a78bfa' },
 ];
 
 function Y6W4Diagram({ note }: { note: WeeklyLessonNote }) {
@@ -263,31 +263,58 @@ function Y6W4Diagram({ note }: { note: WeeklyLessonNote }) {
 
         <g onClick={() => setSelected('mesh')} style={{ cursor: 'pointer' }} opacity={lit('mesh') ? 1 : 0.36}>
           <rect x="418" y="140" width="386" height="116" rx="10" fill="rgba(15,23,42,0.9)" stroke="#a78bfa" strokeWidth={selected === 'mesh' ? 2.4 : 1.2} />
-          <text x="611" y="159" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="800">5. MESH TOPOLOGY (Full &amp; Partial Interconnect)</text>
+          <text x="611" y="158" textAnchor="middle" fill="#a78bfa" fontSize="10" fontWeight="800">5. MESH TOPOLOGY (Full &amp; Partial Interconnect)</text>
+          <line x1="611" y1="165" x2="611" y2="250" stroke="rgba(167,139,250,0.3)" strokeWidth="1.2" strokeDasharray="3 3" />
+
+          {/* Left: Full Mesh (All 6 links between N1-N4) */}
           {(() => {
-            const pts = [
-              [545, 180, 'N1'],
-              [677, 180, 'N2'],
-              [677, 236, 'N3'],
-              [545, 236, 'N4'],
+            const pts: [number, number, string][] = [
+              [472, 181, 'N1'],
+              [556, 181, 'N2'],
+              [556, 225, 'N3'],
+              [472, 225, 'N4'],
             ];
-            const edges = [
-              [0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3],
-            ];
+            const edges = [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3]];
             return (
               <>
                 {edges.map(([a, b], idx) => (
-                  <line key={idx} x1={Number(pts[a][0])} y1={Number(pts[a][1])} x2={Number(pts[b][0])} y2={Number(pts[b][1])} stroke="#c4b5fd" strokeWidth="1.8" />
+                  <line key={'fm-' + idx} x1={pts[a][0]} y1={pts[a][1]} x2={pts[b][0]} y2={pts[b][1]} stroke="#c4b5fd" strokeWidth="1.7" />
                 ))}
                 {pts.map(([cx, cy, lbl]) => (
-                  <g key={String(lbl)}>
-                    <circle cx={Number(cx)} cy={Number(cy)} r="9.5" fill="#7c3aed" stroke="#fff" strokeWidth="1.2" />
-                    <text x={Number(cx)} y={Number(cy) + 3} textAnchor="middle" fill="#fff" fontSize="7.5" fontWeight="800">{lbl}</text>
+                  <g key={'fm-' + lbl}>
+                    <circle cx={cx} cy={cy} r="8.5" fill="#7c3aed" stroke="#fff" strokeWidth="1.2" />
+                    <text x={cx} y={cy + 2.8} textAnchor="middle" fill="#fff" fontSize="7.2" fontWeight="800">{lbl}</text>
                   </g>
                 ))}
               </>
             );
           })()}
+          <text x="514" y="247" textAnchor="middle" fill="#ddd6fe" fontSize="8.2" fontWeight="800">Full Mesh (All linked)</text>
+
+          {/* Right: Partial Mesh (Selective links between N1-N4) */}
+          {(() => {
+            const pts: [number, number, string][] = [
+              [666, 181, 'N1'],
+              [750, 181, 'N2'],
+              [750, 225, 'N3'],
+              [666, 225, 'N4'],
+            ];
+            const edges = [[0, 1], [0, 2], [0, 3], [1, 2]];
+            return (
+              <>
+                {edges.map(([a, b], idx) => (
+                  <line key={'pm-' + idx} x1={pts[a][0]} y1={pts[a][1]} x2={pts[b][0]} y2={pts[b][1]} stroke="#93c5fd" strokeWidth="1.7" />
+                ))}
+                {pts.map(([cx, cy, lbl]) => (
+                  <g key={'pm-' + lbl}>
+                    <circle cx={cx} cy={cy} r="8.5" fill="#4f46e5" stroke="#fff" strokeWidth="1.2" />
+                    <text x={cx} y={cy + 2.8} textAnchor="middle" fill="#fff" fontSize="7.2" fontWeight="800">{lbl}</text>
+                  </g>
+                ))}
+              </>
+            );
+          })()}
+          <text x="708" y="247" textAnchor="middle" fill="#c7d2fe" fontSize="8.2" fontWeight="800">Partial Mesh (Some linked)</text>
         </g>
       </svg>
       <Y6ConceptCard item={active} />
