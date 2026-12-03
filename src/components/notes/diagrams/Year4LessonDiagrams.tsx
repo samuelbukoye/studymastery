@@ -1183,67 +1183,294 @@ function Y4W9Diagram({ note }: { note: WeeklyLessonNote }) {
   const [selected, setSelected] = useState('all-paint');
   useEffect(() => { setSelected('all-paint'); }, [note.id]);
   const active = Y4_W9_CONCEPTS.find((c) => c.id === selected) ?? Y4_W9_CONCEPTS[0];
-
   const isLit = (id: string) => selected === 'all-paint' || selected === id;
+
+  const paletteTop = ['#000000', '#7f7f7f', '#880015', '#ed1c24', '#ff7f27', '#fff200', '#22b14c', '#00a2e8', '#3f48cc', '#a349a4'];
+  const paletteBot = ['#ffffff', '#c3c3c3', '#b97a57', '#ffaec9', '#ffc90e', '#efe4b0', '#b5e61d', '#99d9ea', '#7092be', '#c8bfe7'];
 
   return (
     <div>
       <PillSelector items={Y4_W9_CONCEPTS} selectedId={active.id} onSelect={setSelected} />
       <div style={{ marginBottom: '0.85rem' }}>
         <svg
-          viewBox="0 0 820 270"
+          viewBox="0 0 860 430"
           role="img"
-          aria-label="Annotated Microsoft Paint environment showing Toolbox, Options, Colour Box, and Work Area"
+          aria-label="Realistic Microsoft Paint desktop window showing Toolbox, Options, Colour Box, and Work Area"
           style={{
             width: '100%',
             height: 'auto',
             display: 'block',
             borderRadius: '12px',
-            background: '#0b1324',
-            border: '1px solid rgba(148, 163, 184, 0.25)',
+            background: '#0f172a',
+            border: '1px solid rgba(148, 163, 184, 0.3)',
           }}
         >
-          {/* Title Bar */}
-          <rect x="20" y="14" width="780" height="28" rx="7" fill="#1e293b" />
-          <text x="36" y="32" fill="#f8fafc" fontSize="11" fontWeight="800">Untitled - Microsoft Paint</text>
+          <defs>
+            <linearGradient id="paintTitleGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#eff6ff" />
+              <stop offset="100%" stopColor="#dbeafe" />
+            </linearGradient>
+            <linearGradient id="paintRibbonGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ffffff" />
+              <stop offset="100%" stopColor="#f1f5f9" />
+            </linearGradient>
+            <linearGradient id="paintSkyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#bae6fd" />
+              <stop offset="100%" stopColor="#e0f2fe" />
+            </linearGradient>
+          </defs>
 
-          {/* Ribbon Bar: Toolbox + Options + Colour Box */}
-          {/* 1. TOOLBOX */}
-          <g onClick={() => setSelected('toolbox')} style={{ cursor: 'pointer' }} opacity={isLit('toolbox') ? 1 : 0.4}>
-            <rect x="20" y="48" width="230" height="66" rx="9" fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" strokeWidth={selected === 'toolbox' ? 2.6 : 1.4} />
-            <text x="135" y="72" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="800">1. TOOLBOX</text>
-            <text x="135" y="92" textAnchor="middle" fill="#bae6fd" fontSize="9.5" fontWeight="700">Pencil &middot; Brush &middot; Eraser &middot; Fill &middot; Shapes</text>
+          {/* Outer Desktop Window Frame */}
+          <rect x="12" y="10" width="836" height="410" rx="10" fill="#cbd5e1" stroke="#64748b" strokeWidth="1.5" />
+
+          {/* Windows Title Bar */}
+          <path d="M 12 20 Q 12 10 22 10 L 838 10 Q 848 10 848 20 L 848 40 L 12 40 Z" fill="url(#paintTitleGrad)" />
+          {/* Paint Palette Icon */}
+          <ellipse cx="30" cy="25" rx="9" ry="7" fill="#fef08a" stroke="#ca8a04" strokeWidth="1.3" />
+          <circle cx="27" cy="23" r="1.6" fill="#ef4444" />
+          <circle cx="32" cy="22" r="1.6" fill="#3b82f6" />
+          <circle cx="33" cy="27" r="1.6" fill="#22c55e" />
+          {/* Quick Access Icons (Save, Undo, Redo) */}
+          <rect x="47" y="18" width="13" height="13" rx="2" fill="#2563eb" />
+          <rect x="50" y="19" width="7" height="4" fill="#ffffff" />
+          <path d="M 73 25 C 68 25, 67 20, 72 20 L 75 20" fill="none" stroke="#475569" strokeWidth="1.6" />
+          <polygon points="75,17 79,20 75,23" fill="#475569" />
+          <path d="M 88 25 C 93 25, 94 20, 89 20 L 86 20" fill="none" stroke="#94a3b8" strokeWidth="1.6" />
+          <line x1="102" y1="16" x2="102" y2="34" stroke="#cbd5e1" strokeWidth="1.2" />
+          <text x="114" y="29" fill="#1e293b" fontSize="12" fontWeight="700">Untitled - Paint</text>
+
+          {/* Window Controls (-, [], X) */}
+          <line x1="762" y1="26" x2="773" y2="26" stroke="#334155" strokeWidth="1.6" />
+          <rect x="794" y="20" width="11" height="10" fill="none" stroke="#334155" strokeWidth="1.5" />
+          <rect x="818" y="13" width="26" height="23" rx="4" fill="#ef4444" />
+          <line x1="827" y1="20" x2="835" y2="28" stroke="#ffffff" strokeWidth="1.8" />
+          <line x1="835" y1="20" x2="827" y2="28" stroke="#ffffff" strokeWidth="1.8" />
+
+          {/* Menu Tabs Strip (File | Home | View) */}
+          <rect x="12" y="40" width="836" height="24" fill="#f8fafc" />
+          <rect x="16" y="42" width="46" height="22" rx="3" fill="#2563eb" />
+          <text x="39" y="57" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">File</text>
+          <rect x="66" y="42" width="54" height="22" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="93" y="57" textAnchor="middle" fill="#0f172a" fontSize="11" fontWeight="800">Home</text>
+          <text x="145" y="57" textAnchor="middle" fill="#475569" fontSize="11" fontWeight="600">View</text>
+          <line x1="12" y1="64" x2="848" y2="64" stroke="#cbd5e1" strokeWidth="1.2" />
+
+          {/* Ribbon Background */}
+          <rect x="12" y="64" width="836" height="98" fill="url(#paintRibbonGrad)" />
+          <line x1="12" y1="162" x2="848" y2="162" stroke="#94a3b8" strokeWidth="1.4" />
+
+          {/* Clipboard Miniature Group on Left */}
+          <g opacity="0.85">
+            <rect x="20" y="72" width="34" height="44" rx="4" fill="#fef3c7" stroke="#d97706" strokeWidth="1.2" />
+            <rect x="28" y="69" width="18" height="7" rx="2" fill="#92400e" />
+            <rect x="26" y="84" width="22" height="24" rx="2" fill="#ffffff" stroke="#94a3b8" strokeWidth="1" />
+            <text x="37" y="130" textAnchor="middle" fill="#334155" fontSize="9.5" fontWeight="700">Paste</text>
+            <text x="37" y="155" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="700">Clipboard</text>
+            <line x1="62" y1="70" x2="62" y2="156" stroke="#cbd5e1" strokeWidth="1.2" />
           </g>
 
-          {/* 2. OPTIONS */}
-          <g onClick={() => setSelected('options')} style={{ cursor: 'pointer' }} opacity={isLit('options') ? 1 : 0.4}>
-            <rect x="260" y="48" width="220" height="66" rx="9" fill="rgba(251, 191, 36, 0.16)" stroke="#fbbf24" strokeWidth={selected === 'options' ? 2.6 : 1.4} />
-            <text x="370" y="72" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="800">2. OPTIONS</text>
-            <text x="370" y="92" textAnchor="middle" fill="#fde68a" fontSize="9.5" fontWeight="700">Line Thickness &middot; Brush Size</text>
+          {/* 1. TOOLBOX (Tools & Shapes) */}
+          <g onClick={() => setSelected('toolbox')} style={{ cursor: 'pointer' }} opacity={isLit('toolbox') ? 1 : 0.36}>
+            <rect
+              x="68"
+              y="68"
+              width="290"
+              height="90"
+              rx="7"
+              fill={selected === 'toolbox' ? 'rgba(14, 165, 233, 0.14)' : 'rgba(255,255,255,0.6)'}
+              stroke={selected === 'toolbox' ? '#0284c7' : '#94a3b8'}
+              strokeWidth={selected === 'toolbox' ? 2.6 : 1.1}
+            />
+            {/* Row 1 Tool Icons: Pencil, Fill Bucket, Text A */}
+            <rect x="78" y="75" width="24" height="22" rx="4" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.3" />
+            <polygon points="84,92 93,80 96,83 87,95" fill="#f59e0b" stroke="#78350f" strokeWidth="1" />
+            <rect x="107" y="75" width="24" height="22" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+            <polygon points="114,84 122,79 126,86 118,91" fill="#38bdf8" stroke="#0369a1" strokeWidth="1" />
+            <path d="M 113 87 Q 111 93 114 94" fill="none" stroke="#0284c7" strokeWidth="1.8" />
+            <rect x="136" y="75" width="24" height="22" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+            <text x="148" y="91" textAnchor="middle" fill="#0f172a" fontSize="14" fontWeight="900" fontFamily="serif">A</text>
+
+            {/* Row 2 Tool Icons: Eraser, Color Picker, Magnifier */}
+            <rect x="78" y="101" width="24" height="22" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+            <polygon points="83,115 91,107 97,112 89,120" fill="#f472b6" stroke="#9d174d" strokeWidth="1" />
+            <rect x="107" y="101" width="24" height="22" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+            <line x1="114" y1="117" x2="124" y2="107" stroke="#334155" strokeWidth="2.2" />
+            <rect x="136" y="101" width="24" height="22" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+            <circle cx="146" cy="110" r="5" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1.4" />
+            <line x1="150" y1="114" x2="155" y2="119" stroke="#334155" strokeWidth="2" />
+
+            {/* Brushes Button */}
+            <rect x="168" y="75" width="42" height="48" rx="5" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.1" />
+            <path d="M 183 103 L 194 82 L 198 85 L 187 106 Z" fill="#b45309" />
+            <path d="M 181 106 C 179 111, 185 113, 187 107 Z" fill="#ef4444" />
+            <text x="189" y="119" textAnchor="middle" fill="#1e293b" fontSize="8.5" fontWeight="700">Brushes</text>
+
+            {/* Shapes Mini-Box inside Toolbox */}
+            <rect x="218" y="75" width="132" height="48" rx="5" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.1" />
+            <line x1="227" y1="93" x2="241" y2="81" stroke="#0f172a" strokeWidth="1.8" />
+            <ellipse cx="256" cy="87" rx="8" ry="6" fill="none" stroke="#0284c7" strokeWidth="1.8" />
+            <rect x="271" y="81" width="14" height="11" fill="none" stroke="#16a34a" strokeWidth="1.8" />
+            <polygon points="299,80 291,93 307,93" fill="none" stroke="#d97706" strokeWidth="1.8" />
+            <polygon points="325,80 328,85 334,85 329,89 331,94 325,91 319,94 321,89 316,85 322,85" fill="#fde047" stroke="#ca8a04" strokeWidth="1.2" />
+            <rect x="226" y="102" width="16" height="12" rx="3" fill="none" stroke="#7c3aed" strokeWidth="1.6" />
+            <polygon points="256,101 264,107 256,114 248,107" fill="none" stroke="#e11d48" strokeWidth="1.6" />
+            <path d="M 273 107 Q 280 99 287 107 T 301 107" fill="none" stroke="#0f172a" strokeWidth="1.7" />
+            <text x="326" y="112" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="700">Shapes</text>
+
+            <rect x="130" y="135" width="166" height="19" rx="9.5" fill="#0284c7" />
+            <text x="213" y="148" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="800">1. TOOLBOX (Tools &amp; Shapes)</text>
           </g>
 
-          {/* 3. COLOUR BOX */}
-          <g onClick={() => setSelected('colour-box')} style={{ cursor: 'pointer' }} opacity={isLit('colour-box') ? 1 : 0.4}>
-            <rect x="490" y="48" width="310" height="66" rx="9" fill="rgba(244, 114, 182, 0.16)" stroke="#f472b6" strokeWidth={selected === 'colour-box' ? 2.6 : 1.4} />
-            <text x="645" y="68" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="800">3. COLOUR BOX</text>
-            {['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#ffffff', '#0f172a'].map((c, idx) => (
-              <rect key={c} x={522 + idx * 31} y="78" width="24" height="24" rx="4" fill={c} stroke="#cbd5e1" strokeWidth="1" />
+          {/* 2. OPTIONS (Size / Line Thickness & Outline/Fill) */}
+          <g onClick={() => setSelected('options')} style={{ cursor: 'pointer' }} opacity={isLit('options') ? 1 : 0.36}>
+            <rect
+              x="366"
+              y="68"
+              width="148"
+              height="90"
+              rx="7"
+              fill={selected === 'options' ? 'rgba(245, 158, 11, 0.16)' : 'rgba(255,255,255,0.6)'}
+              stroke={selected === 'options' ? '#d97706' : '#94a3b8'}
+              strokeWidth={selected === 'options' ? 2.6 : 1.1}
+            />
+            {/* Line Thickness Selector Preview */}
+            <rect x="376" y="75" width="66" height="50" rx="5" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.1" />
+            <line x1="384" y1="84" x2="434" y2="84" stroke="#0f172a" strokeWidth="1.2" />
+            <rect x="380" y="90" width="58" height="10" rx="2" fill="#dbeafe" stroke="#2563eb" strokeWidth="1" />
+            <line x1="384" y1="95" x2="434" y2="95" stroke="#1d4ed8" strokeWidth="3" />
+            <line x1="384" y1="106" x2="434" y2="106" stroke="#0f172a" strokeWidth="5" />
+            <line x1="384" y1="117" x2="434" y2="117" stroke="#0f172a" strokeWidth="7" />
+
+            {/* Outline & Fill Selectors */}
+            <rect x="448" y="75" width="58" height="22" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+            <text x="477" y="89" textAnchor="middle" fill="#1e293b" fontSize="8.8" fontWeight="700">Outline &#9662;</text>
+            <rect x="448" y="103" width="58" height="22" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+            <text x="477" y="117" textAnchor="middle" fill="#1e293b" fontSize="8.8" fontWeight="700">Fill &#9662;</text>
+
+            <rect x="388" y="135" width="104" height="19" rx="9.5" fill="#d97706" />
+            <text x="440" y="148" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="800">2. OPTIONS (Size)</text>
+          </g>
+
+          {/* 3. COLOUR BOX (Color 1, Color 2 & 20-Swatch Palette) */}
+          <g onClick={() => setSelected('colour-box')} style={{ cursor: 'pointer' }} opacity={isLit('colour-box') ? 1 : 0.36}>
+            <rect
+              x="522"
+              y="68"
+              width="318"
+              height="90"
+              rx="7"
+              fill={selected === 'colour-box' ? 'rgba(236, 72, 153, 0.14)' : 'rgba(255,255,255,0.6)'}
+              stroke={selected === 'colour-box' ? '#db2777' : '#94a3b8'}
+              strokeWidth={selected === 'colour-box' ? 2.6 : 1.1}
+            />
+            {/* Color 1 & Color 2 Active Boxes */}
+            <rect x="532" y="75" width="36" height="50" rx="4" fill="#eff6ff" stroke="#3b82f6" strokeWidth="1.3" />
+            <rect x="540" y="80" width="20" height="20" rx="2" fill="#0f172a" stroke="#475569" strokeWidth="1" />
+            <text x="550" y="111" textAnchor="middle" fill="#0f172a" fontSize="7.5" fontWeight="800">Color 1</text>
+
+            <rect x="573" y="75" width="36" height="50" rx="4" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.1" />
+            <rect x="581" y="80" width="20" height="20" rx="2" fill="#ffffff" stroke="#64748b" strokeWidth="1" />
+            <text x="591" y="111" textAnchor="middle" fill="#475569" fontSize="7.5" fontWeight="700">Color 2</text>
+
+            {/* 2x10 Colour Swatch Grid */}
+            {paletteTop.map((hex, i) => (
+              <rect
+                key={'pt-' + hex}
+                x={617 + i * 21.5}
+                y="77"
+                width="18"
+                height="18"
+                rx="2.5"
+                fill={hex}
+                stroke="#64748b"
+                strokeWidth="1"
+              />
             ))}
+            {paletteBot.map((hex, i) => (
+              <rect
+                key={'pb-' + hex}
+                x={617 + i * 21.5}
+                y="101"
+                width="18"
+                height="18"
+                rx="2.5"
+                fill={hex}
+                stroke="#64748b"
+                strokeWidth="1"
+              />
+            ))}
+
+            <rect x="605" y="135" width="152" height="19" rx="9.5" fill="#db2777" />
+            <text x="681" y="148" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="800">3. COLOUR BOX (Palette)</text>
           </g>
 
-          {/* 4. WORK AREA */}
-          <g onClick={() => setSelected('work-area')} style={{ cursor: 'pointer' }} opacity={isLit('work-area') ? 1 : 0.4}>
-            <rect x="20" y="124" width="780" height="132" rx="10" fill="#f8fafc" stroke="#34d399" strokeWidth={selected === 'work-area' ? 3.2 : 1.8} />
-            <text x="410" y="154" textAnchor="middle" fill="#0f172a" fontSize="13" fontWeight="800">4. WORK AREA (Drawing Canvas)</text>
-            {/* Sample kid-friendly house & sun drawing inside canvas */}
-            <circle cx="660" cy="168" r="18" fill="#fbbf24" />
-            <rect x="180" y="188" width="96" height="52" fill="#38bdf8" stroke="#0f172a" strokeWidth="2" />
-            <polygon points="172,188 228,154 284,188" fill="#ef4444" stroke="#0f172a" strokeWidth="2" />
-            <rect x="216" y="212" width="24" height="28" fill="#fde68a" stroke="#0f172a" strokeWidth="1.5" />
-            <text x="470" y="212" textAnchor="middle" fill="#334155" fontSize="11" fontWeight="700">
-              Create, edit, and colour pictures here
+          {/* 4. WORK AREA (White Drawing Canvas with Resize Handles & Picture) */}
+          <g onClick={() => setSelected('work-area')} style={{ cursor: 'pointer' }} opacity={isLit('work-area') ? 1 : 0.36}>
+            {/* Canvas Drop Shadow */}
+            <rect x="34" y="177" width="764" height="212" rx="4" fill="#94a3b8" opacity="0.5" />
+            {/* White Drawing Sheet */}
+            <rect
+              x="30"
+              y="173"
+              width="764"
+              height="212"
+              rx="3"
+              fill="#ffffff"
+              stroke={selected === 'work-area' ? '#059669' : '#64748b'}
+              strokeWidth={selected === 'work-area' ? 3 : 1.3}
+            />
+            {/* Canvas Resize Handles (authentic Paint detail) */}
+            <rect x="409" y="382" width="6" height="6" fill="#ffffff" stroke="#0f172a" strokeWidth="1.2" />
+            <rect x="791" y="276" width="6" height="6" fill="#ffffff" stroke="#0f172a" strokeWidth="1.2" />
+            <rect x="791" y="382" width="6" height="6" fill="#ffffff" stroke="#0f172a" strokeWidth="1.2" />
+
+            {/* Sky & Grass Scene inside the Canvas */}
+            <rect x="44" y="185" width="430" height="188" rx="4" fill="url(#paintSkyGrad)" />
+            <rect x="44" y="330" width="430" height="43" rx="3" fill="#4ade80" />
+            {/* Sun with Rays */}
+            <circle cx="412" cy="222" r="22" fill="#facc15" stroke="#eab308" strokeWidth="2" />
+            {/* Fluffy Cloud */}
+            <circle cx="115" cy="218" r="14" fill="#ffffff" />
+            <circle cx="132" cy="214" r="17" fill="#ffffff" />
+            <circle cx="150" cy="219" r="13" fill="#ffffff" />
+            {/* House Drawing */}
+            <rect x="155" y="268" width="128" height="72" fill="#fef08a" stroke="#1e293b" strokeWidth="2.2" />
+            <polygon points="143,268 219,218 295,268" fill="#ef4444" stroke="#1e293b" strokeWidth="2.2" />
+            <rect x="206" y="298" width="26" height="42" fill="#92400e" stroke="#1e293b" strokeWidth="1.8" />
+            <circle cx="227" cy="320" r="2.2" fill="#fde047" />
+            <rect x="170" y="286" width="24" height="22" fill="#bae6fd" stroke="#1e293b" strokeWidth="1.6" />
+            <line x1="182" y1="286" x2="182" y2="308" stroke="#1e293b" strokeWidth="1.4" />
+            <line x1="170" y1="297" x2="194" y2="297" stroke="#1e293b" strokeWidth="1.4" />
+            <rect x="244" y="286" width="24" height="22" fill="#bae6fd" stroke="#1e293b" strokeWidth="1.6" />
+            <line x1="256" y1="286" x2="256" y2="308" stroke="#1e293b" strokeWidth="1.4" />
+            <line x1="244" y1="297" x2="268" y2="297" stroke="#1e293b" strokeWidth="1.4" />
+            {/* Tree beside House */}
+            <rect x="334" y="294" width="16" height="46" fill="#78350f" stroke="#1e293b" strokeWidth="1.6" />
+            <circle cx="342" cy="276" r="26" fill="#22c55e" stroke="#15803d" strokeWidth="1.8" />
+
+            {/* Right-side Callout Info inside Canvas */}
+            <rect x="498" y="205" width="276" height="148" rx="10" fill="#f0fdf4" stroke="#10b981" strokeWidth="1.6" />
+            <rect x="524" y="218" width="224" height="24" rx="12" fill="#059669" />
+            <text x="636" y="234" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800">4. WORK AREA (Canvas)</text>
+            <text x="636" y="264" textAnchor="middle" fill="#0f172a" fontSize="12" fontWeight="800">
+              White Drawing &amp; Painting Space
+            </text>
+            <text x="636" y="285" textAnchor="middle" fill="#334155" fontSize="10.5" fontWeight="600">
+              Students draw shapes, brush strokes,
+            </text>
+            <text x="636" y="302" textAnchor="middle" fill="#334155" fontSize="10.5" fontWeight="600">
+              and fill pictures with colour here.
+            </text>
+            <text x="636" y="332" textAnchor="middle" fill="#047857" fontSize="9.8" fontWeight="800">
+              Click any part above or here to inspect
             </text>
           </g>
+
+          {/* Bottom Paint Status Bar */}
+          <path d="M 12 396 L 848 396 L 848 410 Q 848 420 838 420 L 22 420 Q 12 420 12 410 Z" fill="#f1f5f9" />
+          <line x1="12" y1="396" x2="848" y2="396" stroke="#cbd5e1" strokeWidth="1.2" />
+          <text x="28" y="412" fill="#475569" fontSize="9.5" fontWeight="700">640 &times; 400px &nbsp;&nbsp;|&nbsp;&nbsp; Ready</text>
+          <text x="828" y="412" textAnchor="end" fill="#475569" fontSize="9.5" fontWeight="700">100% &nbsp; &minus; &mdash;|&mdash; +</text>
         </svg>
       </div>
       <ConceptCard item={active} />

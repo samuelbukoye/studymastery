@@ -360,6 +360,19 @@ const W6_ITEMS: Y6ConceptItem[] = [
   { id: 'zoom-control', label: '8. Zoom Control', role: 'Window Part', definition: 'Used to increase or decrease the size of the document on screen.', explanation: ['Located at the bottom-right corner with minus (-), slider, and plus (+) controls (e.g., 100%).'], accent: '#fbbf24' },
 ];
 
+const W6_WORD_IMG = getY6DiagImg('msWord');
+const W6_PHOTOS: Y6PhotoItem[] = [
+  {
+    id: 'y6w6-msword-real',
+    name: 'Real Microsoft Word Document Window',
+    group: 'Application Screenshot',
+    targets: ['all-word', 'title-bar', 'menu-bar', 'toolbars', 'ribbon', 'ruler', 'document-area', 'scroll-bar', 'zoom-control'],
+    accent: '#38bdf8',
+    imageLocal: W6_WORD_IMG.local,
+    imageFallback: W6_WORD_IMG.fallback,
+    caption: 'Real Microsoft Word window showing the blue Title Bar, Ribbon tabs and command groups, Ruler, white Document Area, Scroll Bar, and Zoom slider.',
+  },
+];
 function Y6W6Diagram({ note }: { note: WeeklyLessonNote }) {
   const [selected, setSelected] = useState('all-word');
   useEffect(() => { setSelected('all-word'); }, [note.id]);
@@ -370,64 +383,380 @@ function Y6W6Diagram({ note }: { note: WeeklyLessonNote }) {
   return (
     <div>
       <Y6PillSelector items={W6_ITEMS} selectedId={active.id} onSelect={setSelected} />
-      <svg viewBox="0 0 820 315" role="img" aria-label="Annotated Microsoft Word window showing all 8 main parts" style={{ width: '100%', height: 'auto', display: 'block', marginBottom: '0.85rem', borderRadius: '12px', background: '#0b1324', border: '1px solid rgba(148,163,184,0.24)' }}>
-        {/* 1. TITLE BAR */}
+      <svg
+        viewBox="0 0 860 470"
+        role="img"
+        aria-label="Realistic Microsoft Word window showing all 8 main parts"
+        style={{
+          width: '100%',
+          height: 'auto',
+          display: 'block',
+          marginBottom: '0.85rem',
+          borderRadius: '12px',
+          background: '#0f172a',
+          border: '1px solid rgba(148,163,184,0.3)',
+        }}
+      >
+        <defs>
+          <linearGradient id="wordTitleGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#185abd" />
+            <stop offset="50%" stopColor="#2b579a" />
+            <stop offset="100%" stopColor="#1e40af" />
+          </linearGradient>
+          <linearGradient id="wordRibbonGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#f3f4f6" />
+          </linearGradient>
+        </defs>
+
+        {/* Outer Word Application Frame */}
+        <rect x="10" y="8" width="840" height="454" rx="10" fill="#e5e7eb" stroke="#64748b" strokeWidth="1.5" />
+
+        {/* 1. TITLE BAR (Authentic Microsoft Word Blue) */}
         <g onClick={() => setSelected('title-bar')} style={{ cursor: 'pointer' }} opacity={lit('title-bar') ? 1 : 0.36}>
-          <rect x="18" y="12" width="784" height="28" rx="6" fill="#1e3a8a" stroke="#38bdf8" strokeWidth={selected === 'title-bar' ? 2.4 : 1.2} />
-          <text x="410" y="30" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800">1. TITLE BAR &mdash; Document1 - Microsoft Word</text>
+          <path
+            d="M 10 18 Q 10 8 20 8 L 840 8 Q 850 8 850 18 L 850 42 L 10 42 Z"
+            fill="url(#wordTitleGrad)"
+            stroke={selected === 'title-bar' ? '#38bdf8' : 'none'}
+            strokeWidth={selected === 'title-bar' ? 2.5 : 0}
+          />
+          {/* Word 'W' App Icon */}
+          <rect x="22" y="15" width="20" height="20" rx="3" fill="#ffffff" />
+          <text x="32" y="29.5" textAnchor="middle" fill="#185abd" fontSize="13" fontWeight="900">W</text>
+
+          {/* Centered Document Title + Part 1 Badge */}
+          <text x="455" y="29" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">
+            Document1 - Microsoft Word
+          </text>
+          <rect x="556" y="16" width="84" height="18" rx="9" fill="#0ea5e9" />
+          <text x="598" y="28.5" textAnchor="middle" fill="#ffffff" fontSize="9.2" fontWeight="800">1. TITLE BAR</text>
+
+          {/* Window Controls */}
+          <line x1="766" y1="26" x2="777" y2="26" stroke="#ffffff" strokeWidth="1.6" />
+          <rect x="796" y="20" width="11" height="10" fill="none" stroke="#ffffff" strokeWidth="1.5" />
+          <line x1="825" y1="20" x2="834" y2="29" stroke="#ffffff" strokeWidth="1.8" />
+          <line x1="834" y1="20" x2="825" y2="29" stroke="#ffffff" strokeWidth="1.8" />
         </g>
 
-        {/* 2. MENU BAR & 3. TOOLBARS */}
-        <g onClick={() => setSelected('menu-bar')} style={{ cursor: 'pointer' }} opacity={lit('menu-bar') ? 1 : 0.36}>
-          <rect x="18" y="45" width="465" height="26" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399" strokeWidth={selected === 'menu-bar' ? 2.4 : 1.2} />
-          <text x="250" y="62" textAnchor="middle" fill="#a7f3d0" fontSize="10" fontWeight="800">2. MENU BAR (File &middot; Home &middot; Insert &middot; Layout &middot; Review &middot; View)</text>
-        </g>
+        {/* 3. TOOLBARS (Quick Access Toolbar tucked on left of Title Bar) */}
         <g onClick={() => setSelected('toolbars')} style={{ cursor: 'pointer' }} opacity={lit('toolbars') ? 1 : 0.36}>
-          <rect x="491" y="45" width="311" height="26" rx="5" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" strokeWidth={selected === 'toolbars' ? 2.4 : 1.2} />
-          <text x="646" y="62" textAnchor="middle" fill="#fde68a" fontSize="10" fontWeight="800">3. TOOLBARS (Save &middot; Undo &middot; Redo &middot; Print)</text>
+          <rect
+            x="48"
+            y="12"
+            width="216"
+            height="26"
+            rx="6"
+            fill={selected === 'toolbars' ? 'rgba(251, 191, 36, 0.34)' : 'rgba(255, 255, 255, 0.14)'}
+            stroke={selected === 'toolbars' ? '#fbbf24' : 'rgba(255,255,255,0.35)'}
+            strokeWidth={selected === 'toolbars' ? 2.2 : 1}
+          />
+          {/* Save Icon */}
+          <rect x="57" y="18" width="13" height="13" rx="2" fill="#ffffff" />
+          <rect x="60" y="19" width="7" height="4" fill="#185abd" />
+          {/* Undo Icon */}
+          <path d="M 85 26 C 80 26, 79 21, 84 21 L 87 21" fill="none" stroke="#ffffff" strokeWidth="1.7" />
+          <polygon points="87,18 91,21 87,24" fill="#ffffff" />
+          {/* Redo Icon */}
+          <path d="M 101 26 C 106 26, 107 21, 102 21 L 99 21" fill="none" stroke="#cbd5e1" strokeWidth="1.7" />
+          <polygon points="99,18 95,21 99,24" fill="#cbd5e1" />
+          {/* Print Icon */}
+          <rect x="115" y="21" width="13" height="8" rx="1.5" fill="#ffffff" />
+          <rect x="118" y="17" width="7" height="4" fill="#dbeafe" />
+          {/* Part 3 Badge */}
+          <rect x="136" y="16" width="122" height="18" rx="9" fill="#d97706" />
+          <text x="197" y="28.5" textAnchor="middle" fill="#ffffff" fontSize="9.2" fontWeight="800">3. TOOLBARS (QAT)</text>
         </g>
 
-        {/* 4. RIBBON */}
+        {/* 2. MENU BAR (File | Home | Insert | Design | Layout | References | Review | View) */}
+        <g onClick={() => setSelected('menu-bar')} style={{ cursor: 'pointer' }} opacity={lit('menu-bar') ? 1 : 0.36}>
+          <rect
+            x="10"
+            y="42"
+            width="840"
+            height="28"
+            fill={selected === 'menu-bar' ? '#dcfce7' : '#ffffff'}
+            stroke={selected === 'menu-bar' ? '#16a34a' : 'none'}
+            strokeWidth={selected === 'menu-bar' ? 2.2 : 0}
+          />
+          <rect x="16" y="45" width="46" height="22" rx="3" fill="#185abd" />
+          <text x="39" y="60" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">File</text>
+
+          <text x="86" y="60" textAnchor="middle" fill="#185abd" fontSize="11" fontWeight="800">Home</text>
+          <rect x="68" y="66" width="36" height="3" rx="1.5" fill="#185abd" />
+
+          {[
+            ['Insert', 136],
+            ['Design', 190],
+            ['Layout', 246],
+            ['References', 314],
+            ['Mailings', 382],
+            ['Review', 442],
+            ['View', 494],
+          ].map(([tab, tx]) => (
+            <text key={String(tab)} x={Number(tx)} y="60" textAnchor="middle" fill="#334155" fontSize="11" fontWeight="600">
+              {tab}
+            </text>
+          ))}
+
+          <rect x="698" y="47" width="138" height="18" rx="9" fill="#059669" />
+          <text x="767" y="59.5" textAnchor="middle" fill="#ffffff" fontSize="9.2" fontWeight="800">2. MENU BAR (Tabs)</text>
+          <line x1="10" y1="70" x2="850" y2="70" stroke="#cbd5e1" strokeWidth="1.2" />
+        </g>
+
+        {/* 4. RIBBON (Clipboard, Font, Paragraph, Styles Command Groups) */}
         <g onClick={() => setSelected('ribbon')} style={{ cursor: 'pointer' }} opacity={lit('ribbon') ? 1 : 0.36}>
-          <rect x="18" y="76" width="784" height="44" rx="7" fill="rgba(167,139,250,0.18)" stroke="#a78bfa" strokeWidth={selected === 'ribbon' ? 2.4 : 1.2} />
-          <text x="410" y="95" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800">4. RIBBON (Groups of Commands &amp; Formatting Tools)</text>
-          <text x="410" y="111" textAnchor="middle" fill="#ddd6fe" fontSize="9.3" fontWeight="700">Clipboard &middot; Font (B / I / U / Size / Colour) &middot; Paragraph (Align / Lists) &middot; Styles</text>
+          <rect
+            x="10"
+            y="70"
+            width="840"
+            height="88"
+            fill="url(#wordRibbonGrad)"
+            stroke={selected === 'ribbon' ? '#7c3aed' : 'none'}
+            strokeWidth={selected === 'ribbon' ? 2.6 : 0}
+          />
+          <line x1="10" y1="158" x2="850" y2="158" stroke="#94a3b8" strokeWidth="1.3" />
+
+          {/* Group 1: Clipboard */}
+          <rect x="20" y="77" width="34" height="44" rx="4" fill="#fef3c7" stroke="#d97706" strokeWidth="1.2" />
+          <rect x="28" y="74" width="18" height="6" rx="2" fill="#92400e" />
+          <rect x="26" y="88" width="22" height="25" rx="2" fill="#ffffff" stroke="#94a3b8" strokeWidth="1" />
+          <text x="37" y="131" textAnchor="middle" fill="#1e293b" fontSize="9" fontWeight="700">Paste</text>
+          <text x="64" y="92" fill="#334155" fontSize="9.5" fontWeight="700">&#9986; Cut</text>
+          <text x="64" y="110" fill="#334155" fontSize="9.5" fontWeight="700">&#10697; Copy</text>
+          <text x="56" y="151" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="700">Clipboard</text>
+          <line x1="104" y1="76" x2="104" y2="152" stroke="#cbd5e1" strokeWidth="1.2" />
+
+          {/* Group 2: Font */}
+          <rect x="114" y="78" width="112" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.1" />
+          <text x="122" y="93" fill="#0f172a" fontSize="10" fontWeight="600">Calibri (Body)</text>
+          <text x="216" y="93" fill="#64748b" fontSize="9">&#9662;</text>
+
+          <rect x="230" y="78" width="42" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.1" />
+          <text x="242" y="93" fill="#0f172a" fontSize="10" fontWeight="700">12</text>
+          <text x="263" y="93" fill="#64748b" fontSize="9">&#9662;</text>
+
+          {/* B I U S A Buttons */}
+          <rect x="114" y="106" width="24" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.1" />
+          <text x="126" y="121" textAnchor="middle" fill="#1d4ed8" fontSize="11.5" fontWeight="900">B</text>
+          <rect x="142" y="106" width="24" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="154" y="121" textAnchor="middle" fill="#0f172a" fontSize="11.5" fontStyle="italic" fontWeight="700">I</text>
+          <rect x="170" y="106" width="24" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="182" y="121" textAnchor="middle" fill="#0f172a" fontSize="11.5" fontWeight="700" textDecoration="underline">U</text>
+          <rect x="200" y="106" width="32" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="216" y="120" textAnchor="middle" fill="#0f172a" fontSize="11" fontWeight="800">A</text>
+          <rect x="206" y="122" width="20" height="3.5" fill="#ef4444" />
+          <text x="193" y="151" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="700">Font</text>
+          <line x1="282" y1="76" x2="282" y2="152" stroke="#cbd5e1" strokeWidth="1.2" />
+
+          {/* Group 3: Paragraph */}
+          <rect x="292" y="78" width="26" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="305" y="93" textAnchor="middle" fill="#0f172a" fontSize="11" fontWeight="800">&bull;&#8801;</text>
+          <rect x="322" y="78" width="26" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="335" y="93" textAnchor="middle" fill="#0f172a" fontSize="10" fontWeight="800">1&#8801;</text>
+          <rect x="352" y="78" width="44" height="22" rx="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="374" y="93" textAnchor="middle" fill="#334155" fontSize="9.5" fontWeight="700">&#8597; 1.5</text>
+
+          {/* Align Left / Center / Right / Justify */}
+          {[
+            ['L', 292, true],
+            ['C', 319, false],
+            ['R', 346, false],
+            ['J', 373, false],
+          ].map(([lbl, bx, act]) => (
+            <g key={String(lbl)}>
+              <rect
+                x={Number(bx)}
+                y="106"
+                width="23"
+                height="22"
+                rx="3"
+                fill={act ? '#dbeafe' : '#ffffff'}
+                stroke={act ? '#2563eb' : '#cbd5e1'}
+                strokeWidth="1"
+              />
+              <line x1={Number(bx) + 5} y1="112" x2={Number(bx) + 18} y2="112" stroke="#1e293b" strokeWidth="1.5" />
+              <line x1={Number(bx) + 5} y1="117" x2={Number(bx) + 14} y2="117" stroke="#1e293b" strokeWidth="1.5" />
+              <line x1={Number(bx) + 5} y1="122" x2={Number(bx) + 17} y2="122" stroke="#1e293b" strokeWidth="1.5" />
+            </g>
+          ))}
+          <text x="344" y="151" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="700">Paragraph</text>
+          <line x1="406" y1="76" x2="406" y2="152" stroke="#cbd5e1" strokeWidth="1.2" />
+
+          {/* Group 4: Styles */}
+          <rect x="416" y="78" width="66" height="48" rx="4" fill="#ffffff" stroke="#2563eb" strokeWidth="1.4" />
+          <text x="449" y="102" textAnchor="middle" fill="#0f172a" fontSize="11.5" fontWeight="700">AaBbCc</text>
+          <text x="449" y="119" textAnchor="middle" fill="#475569" fontSize="8.8" fontWeight="700">Normal</text>
+
+          <rect x="488" y="78" width="66" height="48" rx="4" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="521" y="102" textAnchor="middle" fill="#185abd" fontSize="12" fontWeight="800">AaBbCc</text>
+          <text x="521" y="119" textAnchor="middle" fill="#475569" fontSize="8.8" fontWeight="700">Heading 1</text>
+          <text x="485" y="151" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="700">Styles</text>
+          <line x1="564" y1="76" x2="564" y2="152" stroke="#cbd5e1" strokeWidth="1.2" />
+
+          {/* Part 4 Badge */}
+          <rect x="578" y="84" width="254" height="54" rx="9" fill="#ede9fe" stroke="#7c3aed" strokeWidth="1.5" />
+          <rect x="645" y="91" width="120" height="19" rx="9.5" fill="#7c3aed" />
+          <text x="705" y="104" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="800">4. RIBBON</text>
+          <text x="705" y="126" textAnchor="middle" fill="#4c1d95" fontSize="9.5" fontWeight="700">
+            Groups of formatting &amp; editing tools
+          </text>
         </g>
 
-        {/* 5. RULER */}
+        {/* 5. RULER (Top Horizontal Ruler with Margin Shading & Indent Sliders) */}
         <g onClick={() => setSelected('ruler')} style={{ cursor: 'pointer' }} opacity={lit('ruler') ? 1 : 0.36}>
-          <rect x="64" y="126" width="694" height="22" rx="4" fill="rgba(244,114,182,0.2)" stroke="#f472b6" strokeWidth={selected === 'ruler' ? 2.4 : 1.2} />
-          <text x="411" y="141" textAnchor="middle" fill="#fbcfe8" fontSize="9.5" fontWeight="800">5. RULER &mdash; 1 &middot; &middot; &middot; 2 &middot; &middot; &middot; 3 &middot; &middot; &middot; 4 &middot; &middot; &middot; 5 &middot; &middot; &middot; 6 &middot; &middot; &middot; 7 (Sets Margins &amp; Text Position)</text>
+          <rect x="10" y="158" width="816" height="24" fill="#f1f5f9" />
+          {/* White Page Ruler Span */}
+          <rect
+            x="96"
+            y="161"
+            width="644"
+            height="18"
+            rx="2"
+            fill="#ffffff"
+            stroke={selected === 'ruler' ? '#db2777' : '#94a3b8'}
+            strokeWidth={selected === 'ruler' ? 2.2 : 1}
+          />
+          {/* Left & Right Margin Shaded Regions */}
+          <rect x="96" y="161" width="68" height="18" fill="#cbd5e1" />
+          <rect x="672" y="161" width="68" height="18" fill="#cbd5e1" />
+          {/* Ruler Numbers & Ticks */}
+          {[1, 2, 3, 4, 5, 6, 7].map((num, idx) => {
+            const rx = 188 + idx * 72;
+            return (
+              <g key={num}>
+                <text x={rx} y="173.5" textAnchor="middle" fill="#334155" fontSize="9.2" fontWeight="700">
+                  {num}
+                </text>
+                <line x1={rx - 36} y1="167" x2={rx - 36} y2="173" stroke="#64748b" strokeWidth="1" />
+                <line x1={rx - 18} y1="169" x2={rx - 18} y2="172" stroke="#94a3b8" strokeWidth="1" />
+                <line x1={rx + 18} y1="169" x2={rx + 18} y2="172" stroke="#94a3b8" strokeWidth="1" />
+              </g>
+            );
+          })}
+          {/* Indent Triangle Markers */}
+          <polygon points="164,161 170,167 158,167" fill="#ffffff" stroke="#334155" strokeWidth="1.2" />
+          <polygon points="672,179 678,173 666,173" fill="#ffffff" stroke="#334155" strokeWidth="1.2" />
+
+          <rect x="746" y="161" width="76" height="18" rx="9" fill="#db2777" />
+          <text x="784" y="173.5" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="800">5. RULER</text>
         </g>
 
-        {/* 6. DOCUMENT AREA */}
+        {/* Left Vertical Ruler Strip */}
+        <rect x="10" y="182" width="22" height="252" fill="#f1f5f9" />
+        <rect x="13" y="192" width="15" height="232" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+        {[1, 2, 3, 4].map((n, i) => (
+          <text key={n} x="20.5" y={222 + i * 52} textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="700">
+            {n}
+          </text>
+        ))}
+
+        {/* 6. DOCUMENT AREA (Crisp White Page with Formatted School Document & Cursor) */}
         <g onClick={() => setSelected('document-area')} style={{ cursor: 'pointer' }} opacity={lit('document-area') ? 1 : 0.36}>
-          <rect x="64" y="153" width="694" height="122" rx="7" fill="#f8fafc" stroke="#38bdf8" strokeWidth={selected === 'document-area' ? 3 : 1.6} />
-          <text x="411" y="182" textAnchor="middle" fill="#0f172a" fontSize="13" fontWeight="800">6. DOCUMENT AREA</text>
-          <text x="411" y="203" textAnchor="middle" fill="#334155" fontSize="10.5" fontWeight="700">The white workspace page where text is typed, edited, and formatted.|</text>
-          <line x1="140" y1="224" x2="680" y2="224" stroke="#cbd5e1" strokeWidth="2" />
-          <line x1="140" y1="240" x2="620" y2="240" stroke="#cbd5e1" strokeWidth="2" />
-          <line x1="140" y1="256" x2="540" y2="256" stroke="#cbd5e1" strokeWidth="2" />
+          {/* Page Drop Shadow */}
+          <rect x="100" y="194" width="644" height="232" rx="3" fill="#94a3b8" opacity="0.45" />
+          {/* White A4 Sheet */}
+          <rect
+            x="96"
+            y="190"
+            width="644"
+            height="232"
+            rx="2"
+            fill="#ffffff"
+            stroke={selected === 'document-area' ? '#0284c7' : '#94a3b8'}
+            strokeWidth={selected === 'document-area' ? 3 : 1.2}
+          />
+          {/* Subtle Margin Guides */}
+          <line x1="164" y1="190" x2="164" y2="422" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1="672" y1="190" x2="672" y2="422" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="3 3" />
+
+          {/* Part 6 Badge in Top-Right of Page */}
+          <rect x="524" y="200" width="140" height="20" rx="10" fill="#0284c7" />
+          <text x="594" y="213.5" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="800">6. DOCUMENT AREA</text>
+
+          {/* Realistic Formatted Word Document Content */}
+          <text x="164" y="224" fill="#185abd" fontSize="15" fontWeight="900">
+            OUR SCHOOL ICT LABORATORY
+          </text>
+          <line x1="164" y1="231" x2="430" y2="231" stroke="#93c5fd" strokeWidth="2" />
+
+          <text x="164" y="253" fill="#1e293b" fontSize="11" fontWeight="600">
+            Microsoft Word allows students to type, edit, and format neat documents.
+          </text>
+          <text x="164" y="272" fill="#1e293b" fontSize="11" fontWeight="600">
+            You can change font styles, align paragraphs, and check spelling before printing.
+          </text>
+
+          <text x="178" y="298" fill="#0f172a" fontSize="10.8" fontWeight="700">
+            &bull; Bold, Italic, and Underline make headings stand out clearly.
+          </text>
+          <text x="178" y="317" fill="#0f172a" fontSize="10.8" fontWeight="700">
+            &bull; Word Wrap moves text to the next line automatically.
+          </text>
+          <text x="178" y="336" fill="#0f172a" fontSize="10.8" fontWeight="700">
+            &bull; Save your work regularly on the computer.
+          </text>
+          {/* Blinking Text Insertion Cursor */}
+          <line x1="421" y1="324" x2="421" y2="340" stroke="#185abd" strokeWidth="2.2" />
+
+          <rect x="164" y="356" width="508" height="44" rx="7" fill="#eff6ff" stroke="#bfdbfe" strokeWidth="1.2" />
+          <text x="418" y="375" textAnchor="middle" fill="#1e3a8a" fontSize="10.5" fontWeight="800">
+            White Typing Page (Workspace)
+          </text>
+          <text x="418" y="391" textAnchor="middle" fill="#334155" fontSize="9.5" fontWeight="600">
+            Click any of the 8 labelled parts of this Microsoft Word window to inspect its function.
+          </text>
         </g>
 
-        {/* 7. SCROLL BAR */}
+        {/* 7. SCROLL BAR (Right Vertical Scroll Track + Thumb) */}
         <g onClick={() => setSelected('scroll-bar')} style={{ cursor: 'pointer' }} opacity={lit('scroll-bar') ? 1 : 0.36}>
-          <rect x="766" y="126" width="36" height="149" rx="6" fill="rgba(52,211,153,0.18)" stroke="#34d399" strokeWidth={selected === 'scroll-bar' ? 2.4 : 1.2} />
-          <rect x="773" y="152" width="22" height="58" rx="4" fill="#34d399" />
-          <text x="784" y="232" textAnchor="middle" fill="#a7f3d0" fontSize="8" fontWeight="800">7.</text>
-          <text x="784" y="244" textAnchor="middle" fill="#a7f3d0" fontSize="7.5" fontWeight="800">SCROLL</text>
-          <text x="784" y="255" textAnchor="middle" fill="#a7f3d0" fontSize="7.5" fontWeight="800">BAR</text>
+          <rect
+            x="826"
+            y="158"
+            width="24"
+            height="276"
+            fill="#f1f5f9"
+            stroke={selected === 'scroll-bar' ? '#059669' : '#cbd5e1'}
+            strokeWidth={selected === 'scroll-bar' ? 2.4 : 1.1}
+          />
+          {/* Up & Down Scroll Arrows */}
+          <polygon points="838,165 833,172 843,172" fill="#475569" />
+          <polygon points="838,427 833,420 843,420" fill="#475569" />
+          {/* Scroll Thumb */}
+          <rect x="831" y="196" width="14" height="92" rx="7" fill="#059669" />
+          <text x="838" y="236" textAnchor="middle" fill="#ffffff" fontSize="8.5" fontWeight="900">7</text>
+          <text x="838" y="314" textAnchor="middle" fill="#047857" fontSize="7.2" fontWeight="800">SCROLL</text>
+          <text x="838" y="324" textAnchor="middle" fill="#047857" fontSize="7.2" fontWeight="800">BAR</text>
         </g>
 
-        {/* STATUS BAR + 8. ZOOM CONTROL */}
-        <rect x="18" y="281" width="535" height="24" rx="5" fill="#1e293b" />
-        <text x="34" y="297" fill="#94a3b8" fontSize="9.2" fontWeight="700">Page 1 of 1 &nbsp;|&nbsp; Words: 48 &nbsp;|&nbsp; English (UK)</text>
+        {/* Bottom Word Blue Status Bar */}
+        <path d="M 10 434 L 850 434 L 850 452 Q 850 462 840 462 L 20 462 Q 10 462 10 452 Z" fill="#185abd" />
+        <text x="26" y="452" fill="#e0f2fe" fontSize="10" fontWeight="700">
+          Page 1 of 1 &nbsp;&nbsp;|&nbsp;&nbsp; 48 words &nbsp;&nbsp;|&nbsp;&nbsp; English (UK)
+        </text>
 
+        {/* 8. ZOOM CONTROL (Bottom-Right Slider & Percentage) */}
         <g onClick={() => setSelected('zoom-control')} style={{ cursor: 'pointer' }} opacity={lit('zoom-control') ? 1 : 0.36}>
-          <rect x="561" y="281" width="241" height="24" rx="5" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" strokeWidth={selected === 'zoom-control' ? 2.4 : 1.2} />
-          <text x="681" y="297" textAnchor="middle" fill="#fde68a" fontSize="9.8" fontWeight="800">8. ZOOM CONTROL: &minus; &mdash;|&mdash; + 100%</text>
+          <rect
+            x="536"
+            y="437"
+            width="304"
+            height="22"
+            rx="6"
+            fill={selected === 'zoom-control' ? 'rgba(251, 191, 36, 0.35)' : 'rgba(255, 255, 255, 0.14)'}
+            stroke={selected === 'zoom-control' ? '#fbbf24' : 'rgba(255,255,255,0.4)'}
+            strokeWidth={selected === 'zoom-control' ? 2.2 : 1}
+          />
+          <rect x="544" y="440" width="126" height="16" rx="8" fill="#d97706" />
+          <text x="607" y="451" textAnchor="middle" fill="#ffffff" fontSize="8.8" fontWeight="800">8. ZOOM CONTROL</text>
+
+          <text x="684" y="452" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="900">&minus;</text>
+          <line x1="696" y1="448" x2="774" y2="448" stroke="#bfdbfe" strokeWidth="2" />
+          <rect x="733" y="442" width="4" height="12" rx="1.5" fill="#ffffff" />
+          <text x="786" y="452" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="900">+</text>
+          <text x="818" y="452" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="800">100%</text>
         </g>
       </svg>
+      <Y6RealPhotoGallery title="Real Microsoft Word Screenshot" items={W6_PHOTOS} activeTarget={active.id} />
       <Y6ConceptCard item={active} />
     </div>
   );

@@ -36,4 +36,5 @@ export const DIAGRAM_IMAGES = {
   romChip: { local: '/images/memory/rom-chip.jpg', fallback: 'https://upload.wikimedia.org/wikipedia/commons/0/0e/AMI_486DX_EISA_BIOS_20051109.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled' },
   desktopComputer: { local: '/images/hardware/desktop-computer.jpg', fallback: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/HP_Pavillion_5030.jpg/960px-HP_Pavillion_5030.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail' },
   computerSystemDiagram: { local: '/images/hardware/computer-system-diagram.png', fallback: 'https://commons.wikimedia.org/wiki/Special:FilePath/Desktop_computer_system_diagram_(English).svg?width=960' },
+  msWord: { local: '/images/software/ms-word.png', fallback: 'https://upload.wikimedia.org/wikipedia/commons/2/2e/Editing_in_Microsoft_Word.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled' },
 } as const;
