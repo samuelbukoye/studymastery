@@ -1,0 +1,559 @@
+.page {
+  min-height: calc(100vh - 120px);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3rem;
+}
+
+.heroBanner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.55rem;
+}
+
+.heroTitle {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 0 0 0.35rem;
+  line-height: 1.2;
+}
+
+.heroSub {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.yearSwitcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.yearTab {
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  transition: all 0.15s ease;
+}
+
+.yearTab:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.yearTabActive {
+  background: #ffffff;
+  color: #1e3a8a;
+  border-color: #ffffff;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+  padding: 0.65rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, #cbd5e1);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-size: 0.92rem;
+}
+
+.toolbarActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.btnPrimary {
+  background: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.05rem;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.btnPrimary:hover {
+  background: #1e40af;
+}
+
+.btnSecondary {
+  background: var(--bg-surface, #f8fafc);
+  color: var(--text-primary, #0f172a);
+  border: 1px solid var(--border-subtle, #cbd5e1);
+  border-radius: 10px;
+  padding: 0.6rem 1.05rem;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 1.35rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layoutGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.weekSidebar {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 14px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sidebarHeading {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary, #64748b);
+  padding: 0.25rem 0.5rem 0.45rem;
+}
+
+.weekBtn {
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary, #0f172a);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.weekBtn:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.weekBtnActive {
+  background: rgba(37, 99, 235, 0.14);
+  border-color: #2563eb;
+}
+
+.weekNum {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #2563eb;
+  margin-bottom: 0.15rem;
+}
+
+.weekTopic {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.noteCard {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}
+
+.noteHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.weekBadge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}
+
+.noteTitle {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem;
+  color: var(--text-primary, #0f172a);
+}
+
+.noteMeta {
+  font-size: 0.86rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.metaPillsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.35rem;
+}
+
+.infoBox {
+  background: var(--bg-elevated, #f8fafc);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+
+.infoBoxTitle {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #2563eb;
+  margin-bottom: 0.45rem;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--text-primary, #1e293b);
+}
+
+.waltList {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.9rem;
+  color: var(--text-primary, #0f172a);
+}
+
+.contentSection {
+  margin-bottom: 1.35rem;
+}
+
+.sectionHeading {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+  margin: 0 0 0.6rem;
+}
+
+.takeawayBody {
+  white-space: pre-wrap;
+  font-family: 'Calibri', 'Segoe UI', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text-primary, #0f172a);
+  background: var(--bg-elevated, #f8fafc);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+}
+
+.homeFunBox {
+  background: rgba(16, 185, 129, 0.1);
+  border-left: 4px solid #10b981;
+  border-radius: 10px;
+  padding: 0.95rem 1.15rem;
+  font-size: 0.95rem;
+  color: var(--text-primary, #0f172a);
+}
+
+.editTextarea {
+  width: 100%;
+  min-height: 240px;
+  padding: 0.85rem;
+  border-radius: 10px;
+  border: 1px solid #2563eb;
+  font-family: 'Calibri', 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+}
+
+.editInput {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle, #cbd5e1);
+  font-size: 0.95rem;
+  margin-bottom: 0.65rem;
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+}
+/* Animated Lesson Dropdowns */
+.accordionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.accordionItem {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.accordionItemOpen {
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+
+.accordionTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: none;
+  color: var(--text-primary, #0f172a);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.accordionTrigger:hover {
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.accordionTriggerMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.accordionWeekMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #3b82f6;
+}
+
+.accordionDate {
+  color: var(--text-secondary, #64748b);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.accordionTitle {
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text-primary, #0f172a);
+}
+
+.accordionChevron {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-primary, #0f172a);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.accordionChevronOpen {
+  transform: rotate(180deg);
+  background: rgba(37, 99, 235, 0.18);
+  color: #3b82f6;
+}
+
+.accordionCollapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordionCollapseOpen {
+  grid-template-rows: 1fr;
+}
+
+.accordionCollapseInner {
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordionCollapseOpen .accordionCollapseInner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.accordionBody {
+  padding: 0 1.25rem 1.3rem;
+  border-top: 1px solid var(--border-subtle, #e2e8f0);
+  padding-top: 1.05rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordionItem,
+  .accordionTrigger,
+  .accordionChevron,
+  .accordionCollapse,
+  .accordionCollapseInner {
+    transition: none !important;
+  }
+}
+
+/* StudyMastery Auth Header, Locked Year Tabs & Last 10 (/5) Quiz History */
+.topHeaderBar {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px;
+  padding: 0.85rem 1.25rem;
+  margin-bottom: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+.brandBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: #f8fafc;
+}
+.loginFormInline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.passcodeInput {
+  padding: 0.5rem 0.8rem;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #0b1324;
+  color: #f8fafc;
+  font-size: 0.88rem;
+  min-width: 195px;
+}
+.yearTabLocked {
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #64748b;
+  background: rgba(15, 23, 42, 0.45);
+  cursor: not-allowed;
+  opacity: 0.65;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  user-select: none;
+}
+.quizHistoryPanel {
+  margin-top: 1.1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+.quizHistoryTitle {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #93c5fd;
+  margin-bottom: 0.6rem;
+}
+.quizHistoryRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+.quizHistoryRow:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+.quizHistoryLabel {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  min-width: 130px;
+}
+.quizScorePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
